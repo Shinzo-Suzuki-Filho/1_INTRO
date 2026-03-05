@@ -1,0 +1,543 @@
+// Variables
+$primary-color: #1a1a2e
+$secondary-color: #16213e
+$accent-color: #c9a227
+$accent-light: #e8d5a3
+$text-dark: #0f0f1a
+$text-light: #f5f5f5
+$text-muted: #8a8a9a
+$white: #ffffff
+$gradient-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)
+$gradient-accent: linear-gradient(135deg, #c9a227 0%, #e8d5a3 100%)
+$shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.08)
+$shadow-md: 0 8px 40px rgba(0, 0, 0, 0.12)
+$shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15)
+$transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+
+// Mixins
+@mixin flex-center
+  display: flex
+  justify-content: center
+  align-items: center
+
+@mixin container
+  max-width: 1200px
+  margin: 0 auto
+  padding: 0 2rem
+
+@mixin gold-text
+  background: $gradient-accent
+  -webkit-background-clip: text
+  -webkit-text-fill-color: transparent
+  background-clip: text
+
+// Reset & Base
+*
+  margin: 0
+  padding: 0
+  box-sizing: border-box
+
+html
+  scroll-behavior: smooth
+
+body
+  font-family: 'Poppins', sans-serif
+  color: $text-dark
+  line-height: 1.7
+  overflow-x: hidden
+  background: $white
+
+// Typography
+h1, h2, h3, h4
+  font-family: 'Playfair Display', serif
+  font-weight: 600
+  line-height: 1.2
+
+// Utility Classes
+.container
+  @include container
+
+.section-tag
+  display: inline-block
+  font-size: 0.85rem
+  font-weight: 500
+  letter-spacing: 3px
+  text-transform: uppercase
+  color: $accent-color
+  margin-bottom: 1rem
+
+.section-title
+  font-size: clamp(2rem, 5vw, 3rem)
+  color: $primary-color
+  margin-bottom: 1rem
+
+.section-text
+  font-size: 1.1rem
+  color: $text-muted
+  max-width: 500px
+
+// Buttons
+.btn
+  display: inline-flex
+  align-items: center
+  justify-content: center
+  padding: 1rem 2rem
+  font-family: 'Poppins', sans-serif
+  font-size: 0.9rem
+  font-weight: 500
+  text-decoration: none
+  border: none
+  border-radius: 50px
+  cursor: pointer
+  transition: $transition
+
+  &-primary
+    background: $gradient-accent
+    color: $primary-color
+    box-shadow: 0 4px 20px rgba(201, 162, 39, 0.3)
+
+    &:hover
+      transform: translateY(-3px)
+      box-shadow: 0 8px 30px rgba(201, 162, 39, 0.4)
+
+  &-secondary
+    background: transparent
+    color: $white
+    border: 2px solid rgba(255, 255, 255, 0.3)
+
+    &:hover
+      background: rgba(255, 255, 255, 0.1)
+      border-color: $white
+
+// Header
+.header
+  position: fixed
+  top: 0
+  left: 0
+  right: 0
+  z-index: 1000
+  background: rgba(26, 26, 46, 0.95)
+  backdrop-filter: blur(20px)
+  padding: 1.2rem 0
+  transition: $transition
+
+  .nav
+    display: flex
+    align-items: center
+    justify-content: space-between
+
+.logo
+  font-family: 'Playfair Display', serif
+  font-size: 1.8rem
+  font-weight: 700
+  @include gold-text
+  text-decoration: none
+
+.nav-links
+  display: flex
+  list-style: none
+  gap: 2.5rem
+
+  a
+    color: rgba(255, 255, 255, 0.8)
+    text-decoration: none
+    font-size: 0.9rem
+    font-weight: 400
+    transition: $transition
+    position: relative
+
+    &::after
+      content: ''
+      position: absolute
+      bottom: -4px
+      left: 0
+      width: 0
+      height: 2px
+      background: $accent-color
+      transition: $transition
+
+    &:hover
+      color: $white
+
+      &::after
+        width: 100%
+
+// Hero Section
+.hero
+  position: relative
+  min-height: 100vh
+  background: $gradient-primary
+  display: flex
+  align-items: center
+  overflow: hidden
+  padding-top: 80px
+
+  .hero-bg
+    position: absolute
+    top: 0
+    right: 0
+    width: 50%
+    height: 100%
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" fill="none" stroke="rgba(201,162,39,0.1)" stroke-width="0.5"/><circle cx="100" cy="100" r="120" fill="none" stroke="rgba(201,162,39,0.05)" stroke-width="0.5"/></svg>')
+    background-size: contain
+    opacity: 0.5
+
+  .container
+    display: grid
+    grid-template-columns: 1fr 1fr
+    gap: 4rem
+    align-items: center
+
+.hero-content
+  .hero-tag
+    color: $accent-light
+
+  .hero-title
+    font-size: clamp(3rem, 7vw, 5rem)
+    color: $white
+    margin-bottom: 1.5rem
+    line-height: 1.1
+
+  .hero-text
+    font-size: 1.1rem
+    color: rgba(255, 255, 255, 0.7)
+    margin-bottom: 2.5rem
+    max-width: 450px
+
+.hero-buttons
+  display: flex
+  gap: 1rem
+  flex-wrap: wrap
+
+.hero-visual
+  display: flex
+  justify-content: center
+  align-items: center
+
+.hero-card
+  background: rgba(255, 255, 255, 0.05)
+  backdrop-filter: blur(20px)
+  border: 1px solid rgba(255, 255, 255, 0.1)
+  border-radius: 30px
+  padding: 3rem
+  text-align: center
+  animation: float 6s ease-in-out infinite
+
+  .card-icon
+    font-size: 4rem
+    @include gold-text
+    margin-bottom: 1rem
+
+  h3
+    color: $white
+    font-size: 1.5rem
+    margin-bottom: 0.5rem
+
+  p
+    color: rgba(255, 255, 255, 0.6)
+    font-size: 0.9rem
+
+@keyframes float
+  0%, 100%
+    transform: translateY(0)
+  50%
+    transform: translateY(-20px)
+
+// Features Section
+.features
+  padding: 8rem 0
+  background: $white
+
+.section-header
+  text-align: center
+  margin-bottom: 4rem
+
+  .section-title
+    text-align: center
+    margin-left: auto
+    margin-right: auto
+
+  .section-text
+    margin-left: auto
+    margin-right: auto
+
+.features-grid
+  display: grid
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+  gap: 2rem
+
+.feature-card
+  background: $white
+  border-radius: 20px
+  padding: 2.5rem
+  box-shadow: $shadow-sm
+  transition: $transition
+  border: 1px solid rgba(0, 0, 0, 0.05)
+
+  &:hover
+    transform: translateY(-10px)
+    box-shadow: $shadow-lg
+    border-color: $accent-color
+
+  .feature-icon
+    font-size: 2.5rem
+    @include gold-text
+    margin-bottom: 1.5rem
+
+  h3
+    font-size: 1.4rem
+    color: $primary-color
+    margin-bottom: 1rem
+
+  p
+    color: $text-muted
+    font-size: 0.95rem
+    line-height: 1.8
+
+// Services Section
+.services
+  padding: 8rem 0
+  background: linear-gradient(180deg, #fafafa 0%, $white 100%)
+
+.services-wrapper
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 4rem
+  align-items: center
+
+.services-content
+  .section-title
+    margin-bottom: 2.5rem
+
+.services-list
+  list-style: none
+
+  li
+    display: flex
+    gap: 1.5rem
+    padding: 1.5rem 0
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08)
+
+    &:last-child
+      border-bottom: none
+
+.service-number
+  font-family: 'Playfair Display', serif
+  font-size: 2rem
+  font-weight: 700
+  @include gold-text
+
+.service-info
+  h4
+    font-size: 1.2rem
+    color: $primary-color
+    margin-bottom: 0.5rem
+
+  p
+    color: $text-muted
+    font-size: 0.9rem
+
+.services-image
+  .image-frame
+    width: 100%
+    aspect-ratio: 4/5
+    background: $gradient-primary
+    border-radius: 30px
+    position: relative
+    overflow: hidden
+
+    &::before
+      content: ''
+      position: absolute
+      top: -50%
+      left: -50%
+      width: 200%
+      height: 200%
+      background: radial-gradient(circle, rgba(201, 162, 39, 0.2) 0%, transparent 60%)
+      animation: rotate 20s linear infinite
+
+@keyframes rotate
+  from
+    transform: rotate(0deg)
+  to
+    transform: rotate(360deg)
+
+// CTA Section
+.cta
+  padding: 8rem 0
+  background: $gradient-primary
+  position: relative
+  overflow: hidden
+
+  &::before
+    content: ''
+    position: absolute
+    top: -50%
+    right: -20%
+    width: 600px
+    height: 600px
+    background: radial-gradient(circle, rgba(201, 162, 39, 0.15) 0%, transparent 70%)
+    border-radius: 50%
+
+.cta-content
+  text-align: center
+  position: relative
+  z-index: 1
+
+  h2
+    font-size: clamp(2rem, 5vw, 3rem)
+    color: $white
+    margin-bottom: 1rem
+
+  p
+    color: rgba(255, 255, 255, 0.7)
+    font-size: 1.1rem
+    margin-bottom: 2.5rem
+
+.cta-form
+  display: flex
+  gap: 1rem
+  max-width: 500px
+  margin: 0 auto
+  flex-wrap: wrap
+  justify-content: center
+
+  input
+    flex: 1
+    min-width: 250px
+    padding: 1rem 1.5rem
+    border: none
+    border-radius: 50px
+    font-size: 1rem
+    font-family: 'Poppins', sans-serif
+    outline: none
+
+    &::placeholder
+      color: $text-muted
+
+// Footer
+.footer
+  background: $primary-color
+  padding: 4rem 0 2rem
+  color: $white
+
+.footer-content
+  display: grid
+  grid-template-columns: 2fr 1fr 1fr
+  gap: 4rem
+  margin-bottom: 3rem
+
+.footer-brand
+  .logo
+    display: inline-block
+    margin-bottom: 1rem
+
+  p
+    color: rgba(255, 255, 255, 0.6)
+    font-size: 0.9rem
+
+.footer-links
+  h4
+    font-size: 1rem
+    margin-bottom: 1.5rem
+    color: $white
+
+  ul
+    list-style: none
+
+    li
+      margin-bottom: 0.8rem
+
+      a
+        color: rgba(255, 255, 255, 0.6)
+        text-decoration: none
+        font-size: 0.9rem
+        transition: $transition
+
+        &:hover
+          color: $accent-color
+
+.footer-social
+  h4
+    font-size: 1rem
+    margin-bottom: 1.5rem
+    color: $white
+
+  .social-icons
+    display: flex
+    gap: 1rem
+
+    a
+      width: 40px
+      height: 40px
+      border-radius: 50%
+      background: rgba(255, 255, 255, 0.1)
+      display: flex
+      align-items: center
+      justify-content: center
+      color: $white
+      text-decoration: none
+      font-size: 0.8rem
+      transition: $transition
+
+      &:hover
+        background: $accent-color
+        color: $primary-color
+
+.footer-bottom
+  text-align: center
+  padding-top: 2rem
+  border-top: 1px solid rgba(255, 255, 255, 0.1)
+
+  p
+    color: rgba(255, 255, 255, 0.5)
+    font-size: 0.85rem
+
+// Responsive
+@media (max-width: 992px)
+  .hero .container
+    grid-template-columns: 1fr
+    text-align: center
+
+  .hero-content .hero-text
+    margin-left: auto
+    margin-right: auto
+
+  .hero-buttons
+    justify-content: center
+
+  .hero-visual
+    display: none
+
+  .services-wrapper
+    grid-template-columns: 1fr
+
+  .services-image
+    order: -1
+    max-width: 400px
+    margin: 0 auto
+
+  .footer-content
+    grid-template-columns: 1fr
+    text-align: center
+    gap: 2rem
+
+@media (max-width: 768px)
+  .nav-links
+    display: none
+
+  .section-header
+    margin-bottom: 3rem
+
+  .features
+    padding: 5rem 0
+
+  .services, .cta
+    padding: 5rem 0
+
+  .cta-form
+    flex-direction: column
+
+    input
+      min-width: 100%
+
